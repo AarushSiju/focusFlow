@@ -1,0 +1,10 @@
+{
+  "name": "focusflow-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix focusflow run dev",
+    "build": "npm --prefix focusflow run build",
+    "lint": "npm --prefix focusflow run lint",
+    "preview": "npm --prefix focusflow run preview"
+  }
+}

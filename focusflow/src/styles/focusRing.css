@@ -1,0 +1,87 @@
+.focus-ring {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: filter 0.6s var(--ease);
+}
+
+.focus-ring::before {
+  content: '';
+  position: absolute;
+  inset: -20px;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--accent-glow) 0%, transparent 70%);
+  opacity: 0.15;
+  filter: blur(10px);
+  transition: opacity 0.8s var(--ease), filter 0.8s var(--ease);
+  z-index: 0;
+}
+
+.focus-ring.glow-1::before { opacity: 0.3; filter: blur(14px); }
+.focus-ring.glow-2::before { opacity: 0.45; filter: blur(18px); }
+.focus-ring.glow-3::before { opacity: 0.6; filter: blur(24px); }
+.focus-ring.glow-4::before { opacity: 0.78; filter: blur(30px); }
+.focus-ring.glow-5::before { opacity: 0.95; filter: blur(38px); }
+
+.focus-ring.is-paused {
+  filter: saturate(0.55) brightness(0.92);
+}
+
+.focus-ring svg {
+  position: relative;
+  z-index: 1;
+}
+
+.focus-ring__track {
+  stroke: var(--border);
+}
+
+.focus-ring__progress {
+  stroke: var(--accent);
+  stroke-linecap: round;
+  transition: stroke-dashoffset 1s linear, stroke 0.6s var(--ease);
+}
+
+.focus-ring.is-running .focus-ring__progress {
+  filter: drop-shadow(0 0 6px var(--accent-glow));
+}
+
+.focus-ring__center {
+  position: absolute;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.focus-ring__time {
+  font-family: var(--font-mono);
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  color: var(--text-primary);
+  font-variant-numeric: tabular-nums;
+}
+
+.focus-ring__next {
+  font-size: 12.5px;
+  color: var(--text-secondary);
+  font-family: var(--font-body);
+  text-align: center;
+  max-width: 170px;
+}
+
+@media (max-width: 640px) {
+  .focus-ring, .focus-ring svg {
+    width: 220px;
+    height: 220px;
+  }
+  .focus-ring__time {
+    font-size: 34px;
+  }
+}

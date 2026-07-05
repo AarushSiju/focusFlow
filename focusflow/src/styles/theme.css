@@ -1,0 +1,148 @@
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+:root {
+  --font-display: 'Sora', sans-serif;
+  --font-body: 'Inter', sans-serif;
+  --font-mono: 'JetBrains Mono', monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 22px;
+
+  --shadow-soft: 0 1px 2px rgba(20, 18, 12, 0.04), 0 8px 24px rgba(20, 18, 12, 0.06);
+  --shadow-lift: 0 4px 12px rgba(20, 18, 12, 0.08), 0 16px 40px rgba(20, 18, 12, 0.1);
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ---------- Light theme (default) ---------- */
+:root,
+[data-theme='light'] {
+  --bg: #f7f6f3;
+  --bg-elevated: #ffffff;
+  --surface: #ffffff;
+  --surface-hover: #f1efe9;
+  --border: #e6e2d8;
+  --border-strong: #d8d2c3;
+
+  --text-primary: #201d16;
+  --text-secondary: #675f4f;
+  --text-tertiary: #948a74;
+
+  --accent: #e18d2b;
+  --accent-strong: #c8761b;
+  --accent-soft: rgba(225, 141, 43, 0.14);
+  --accent-glow: rgba(225, 141, 43, 0.35);
+
+  --teal: #3e6259;
+  --teal-soft: rgba(62, 98, 89, 0.12);
+
+  --danger: #c1503e;
+  --danger-soft: rgba(193, 80, 62, 0.12);
+
+  color-scheme: light;
+}
+
+/* ---------- Dark theme ---------- */
+[data-theme='dark'] {
+  --bg: #14161a;
+  --bg-elevated: #1b1e24;
+  --surface: #1c1f26;
+  --surface-hover: #23262e;
+  --border: #2c2f38;
+  --border-strong: #383c47;
+
+  --text-primary: #eeece5;
+  --text-secondary: #a9a599;
+  --text-tertiary: #726d61;
+
+  --accent: #f0ae4d;
+  --accent-strong: #f7c169;
+  --accent-soft: rgba(240, 174, 77, 0.14);
+  --accent-glow: rgba(240, 174, 77, 0.45);
+
+  --teal: #5fa895;
+  --teal-soft: rgba(95, 168, 149, 0.16);
+
+  --danger: #e07a64;
+  --danger-soft: rgba(224, 122, 100, 0.16);
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text-primary);
+  font-family: var(--font-body);
+  transition: background 0.35s var(--ease), color 0.35s var(--ease);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  min-height: 100vh;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display);
+  margin: 0;
+  letter-spacing: -0.01em;
+}
+
+p {
+  margin: 0;
+}
+
+button, input, select, textarea {
+  font-family: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+::selection {
+  background: var(--accent-soft);
+}
+
+/* focus visibility for keyboard users */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-strong);
+  border-radius: 10px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
